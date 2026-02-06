@@ -1,0 +1,106 @@
+print("\n=== PART A: Lambda Basics ===\n")
+
+# Create a lambda named triple that multiplies a number by 3
+triple = lambda x: x * 3
+
+# Create a lambda named shout that takes a string and returns it uppercase with "!" at the end
+shout = lambda s: s.upper() + "!"
+
+# Tests
+assert triple(4) == 12
+assert shout("hello") == "HELLO!"
+print("Part A passed!")
+
+print("\n=== PART B: sorted(..., key=...) ===\n")
+
+students = [
+    {"name": "Ava", "grade": 91},
+    {"name": "Ben", "grade": 84},
+    {"name": "Cam", "grade": 98},
+    {"name": "Dee", "grade": 91},
+]
+
+# Sort students by grade (ascending)
+by_grade = sorted(students, key=lambda s: s["grade"])
+
+# Sort students by name (alphabetical)
+by_name = sorted(students, key=lambda s: s["name"])
+
+# Sort students by grade DESCENDING (highest first)
+by_grade_desc = sorted(students, key=lambda s: s["grade"], reverse=True)
+
+# Tests
+assert [s["grade"] for s in by_grade] == [84, 91, 91, 98]
+assert [s["name"] for s in by_name] == ["Ava", "Ben", "Cam", "Dee"]
+assert [s["grade"] for s in by_grade_desc] == [98, 91, 91, 84]
+print("Part B passed!")
+
+print("\n=== PART C: min/max with key= ===\n")
+
+# Find the student with the highest grade
+top_student = max(students, key=lambda s: s["grade"])
+
+# Find the student with the lowest grade
+low_student = min(students, key=lambda s: s["grade"])
+
+# Find the student whose name is longest
+longest_name_student = max(students, key=lambda s: len(s["name"]))
+
+# Tests
+assert top_student["name"] == "Cam"
+assert low_student["name"] == "Ben"
+assert longest_name_student["name"] in ["Ava", "Ben", "Cam", "Dee"]
+print("Part C passed!")
+
+print("\n=== PART D: map() and filter() ===\n")
+
+nums = [1, 2, 3, 4, 5, 6]
+
+# Square each number
+squares = list(map(lambda num: num ** 2, nums))
+
+# Keep only numbers divisible by 3
+div_by_3 = list(filter(lambda num: num % 3 == 0, nums))
+
+# Keep only odd numbers
+odds = list(filter(lambda num: num % 2 != 0, nums))
+
+# Tests
+assert squares == [1, 4, 9, 16, 25, 36]
+assert div_by_3 == [3, 6]
+assert odds == [1, 3, 5]
+print("Part D passed!")
+
+print("\n=== PART E: Real-ish Challenge (Key + Transform) ===\n")
+
+products = [
+    {"name": "Keyboard", "price": 49.99, "rating": 4.2},
+    {"name": "Mouse", "price": 19.99, "rating": 4.5},
+    {"name": "Monitor", "price": 199.99, "rating": 4.7},
+    {"name": "USB Cable", "price": 7.99, "rating": 4.0},
+]
+
+# Sort products by price (cheapest first)
+by_price = sorted(products, key=lambda p: p["price"])
+
+# Sort products by rating (highest first)
+by_rating_desc = sorted(products, key=lambda p: p["rating"], reverse=True)
+
+# Create a list of product names only
+names = list(map(lambda p: p["name"], products))
+
+# Keep only products with rating >= 4.5
+top_rated = list(filter(lambda p: p["rating"] >= 4.5, products))
+
+# Get the name of the highest-rated product
+best_name = max(products, key=lambda p: p["rating"])["name"]
+
+# Tests
+assert [p["name"] for p in by_price] == ["USB Cable", "Mouse", "Keyboard", "Monitor"]
+assert [p["name"] for p in by_rating_desc] == ["Monitor", "Mouse", "Keyboard", "USB Cable"]
+assert names == ["Keyboard", "Mouse", "Monitor", "USB Cable"]
+assert [p["name"] for p in top_rated] == ["Mouse", "Monitor"]
+assert best_name == "Monitor"
+print("Part E passed!")
+
+print("\n✅ All parts passed. Nice work. Lambdas: tiny, sharp, and slightly dangerous.\n")
